@@ -7,40 +7,46 @@ Transform your testing workflow with advanced AI that generates comprehensive te
 ## 🎆 Key Features
 
 ### 📊 **Advanced Test Generation**
+- **🔐 Gmail Authentication**: Secure access with your Gmail account
 - **10+ Test Categories**: Security, performance, accessibility, edge cases, chaos engineering
 - **Multi-Platform Support**: Web, mobile, desktop, API, embedded, cloud, IoT
 - **9 Programming Languages**: JavaScript, TypeScript, Python, Java, C#, Go, Rust, Kotlin, Swift
-- **Context-Aware**: Analyzes your codebase for relevant test scenarios
+- **Smart File Detection**: Auto-detects test files and suggests frameworks
 
 ### 🎨 **Professional Interface**
-- **Side Panel Integration**: Dedicated panel with gear+arrow icon
+- **Right-Click Integration**: Generate tests from file explorer and editor context
+- **Side Panel Integration**: Dedicated Smart QA panel
 - **Interactive Dashboard**: Real-time metrics and visual feedback
-- **One-Click Access**: No commands to remember
-- **Native VS Code Theming**: Seamless integration
+- **Multi-IDE Support**: VS Code, Codium, Theia, Gitpod, GitHub Codespaces
+- **Native Theming**: Seamless integration with your IDE
 
 ### 🛡️ **Beyond Human Testing**
 - **Security Vulnerabilities**: SQL injection, XSS, authentication bypass
 - **Performance Testing**: Load, stress, memory leak detection
 - **Accessibility Compliance**: Screen readers, keyboard navigation
+- **Framework Integration**: Jest, Cypress, Playwright, Selenium
 - **Chaos Engineering**: Network failures, timeout scenarios
 
 ## 🚀 Quick Start
 
-1. **Install Extension**: `code --install-extension smart-qa-ai-test-generator-0.0.3.vsix`
-2. **Open Side Panel**: Click the gear+arrow icon in activity bar
-3. **Set API Key**: Get from [Google AI Studio](https://makersuite.google.com/app/apikey)
+1. **Install Extension**: `code --install-extension smart-qa-ai-test-generator-1.0.0.vsix`
+2. **Open Side Panel**: Click the Smart QA icon in activity bar
+3. **🔐 Gmail Login**: Enter your Gmail address when prompted
 4. **Generate Tests**: Enter user story and click generate
+5. **Right-Click Integration**: Generate tests directly from file explorer
 
 ## 🎯 **Example Results**
 
 **Input**: "User can login with email and password"
 
-**AI Generates**:
+**Smart QA v1.0.0 Generates**:
 - ✅ 47 comprehensive test scenarios
-- ✅ 12 security vulnerability tests
+- ✅ 12 security vulnerability tests  
 - ✅ 8 accessibility compliance checks
 - ✅ 15 edge cases humans typically miss
-- ✅ Ready-to-use automation code
+- ✅ Framework-specific automation code
+- ✅ Real-time coverage metrics
+- ✅ Cross-platform compatibility
 
 ## 📊 **Live Metrics Dashboard**
 - Total test scenarios generated
@@ -49,9 +55,9 @@ Transform your testing workflow with advanced AI that generates comprehensive te
 - Overall AI coverage score
 
 ## 🔧 **Requirements**
-- VS Code 1.96.0+
-- Gemini API key (free from Google AI Studio)
-- Internet connection
+- VS Code 1.74.0+ (covers 95% of users)
+- 🔐 Gmail account for authentication
+- Internet connection for secure authentication
 
 ## 🏆 **Perfect For**
 - QA teams wanting comprehensive test coverage

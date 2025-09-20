@@ -1,10 +1,10 @@
 {
-  "name": "qa-ai-test-generator",
-  "displayName": "AI Test Cases Generator",
-  "description": "🧠 AI-powered test cases generator for QA teams.",
+  "name": "smart-qa-ai-test-generator",
+  "displayName": "Smart QA: AI Test Case Generator",
+  "description": "🧠 Revolutionary AI-powered test case generator - Gmail authentication required, multi-IDE support, comprehensive security & accessibility testing.",
   "icon": "images/test-cases.webp",
   "publisher": "Syntax",
-  "version": "1.1.3",
+  "version": "1.0.1",
   "engines": {
     "vscode": "^1.74.0"
   },
@@ -27,22 +27,35 @@
     "commands": [
       {
         "command": "aiTestcaseGenerator.generate",
-        "title": "AI: Generate Advanced Test Cases"
+        "title": "Smart QA: Generate Test Cases"
       },
       {
         "command": "aiTestcaseGenerator.dashboard",
-        "title": "AI: Open Interactive Dashboard"
+        "title": "Smart QA: Open Dashboard"
       },
       {
         "command": "aiTestcaseGenerator.generateForFile",
-        "title": "AI: Generate Tests for Current File"
+        "title": "Smart QA: Generate Tests for File"
+      },
+      {
+        "command": "aiTestcaseGenerator.emailResults",
+        "title": "Smart QA: Email Test Results"
+      },
+      {
+        "command": "aiTestcaseGenerator.setupGmail",
+        "title": "Smart QA: Setup Gmail Integration"
+      },
+
+      {
+        "command": "aiTestcaseGenerator.logout",
+        "title": "Smart QA: Logout"
       }
     ],
     "menus": {
       "explorer/context": [
         {
           "command": "aiTestcaseGenerator.generateForFile",
-          "when": "resourceExtname =~ /\\.(js|ts|py|java|cs|go|rs)$/",
+          "when": "resourceExtname =~ /\\.(js|ts|py|java|cs|go|rs|kt|swift)$/",
           "group": "navigation"
         }
       ],
@@ -67,13 +80,13 @@
       "activitybar": [
         {
           "id": "aiTestGenerator",
-          "title": "AI Test Generator",
+          "title": "Smart QA",
           "icon": "images/q-icon.svg"
         }
       ]
     },
     "configuration": {
-      "title": "AI Testcase Generator",
+      "title": "Smart QA: AI Test Case Generator",
       "properties": {
         "aiTestGen.platform": {
           "type": "string",
@@ -166,9 +179,80 @@
             "gitpod": {
               "type": "boolean",
               "default": true
+            },
+            "codespaces": {
+              "type": "boolean",
+              "default": true
             }
           },
-          "description": "IDE compatibility settings"
+          "description": "Multi-IDE compatibility settings - supports VS Code, Codium, Theia, Gitpod, GitHub Codespaces"
+        },
+        "aiTestGen.gmail": {
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "default": true,
+              "description": "Enable Gmail integration for test results"
+            },
+            "recipientEmail": {
+              "type": "string",
+              "default": "",
+              "description": "Default recipient email for test results"
+            },
+            "autoSend": {
+              "type": "boolean",
+              "default": false,
+              "description": "Automatically send test results via email"
+            },
+            "useAppPassword": {
+              "type": "boolean",
+              "default": true,
+              "description": "Use Gmail App Password instead of OAuth (recommended)"
+            },
+            "includeAttachment": {
+              "type": "boolean",
+              "default": true,
+              "description": "Include test cases as markdown attachment"
+            }
+          },
+          "description": "Gmail integration settings for sending test results"
+        },
+        "aiTestGen.advanced": {
+          "type": "object",
+          "properties": {
+            "maxTestCases": {
+              "type": "number",
+              "default": 50,
+              "description": "Maximum number of test cases to generate"
+            },
+            "includeMetrics": {
+              "type": "boolean",
+              "default": true,
+              "description": "Include coverage metrics in results"
+            },
+            "generateAutomation": {
+              "type": "boolean",
+              "default": true,
+              "description": "Generate automation code with test cases"
+            },
+            "securityFocus": {
+              "type": "boolean",
+              "default": true,
+              "description": "Emphasize security testing scenarios"
+            },
+            "gmailAuthRequired": {
+              "type": "boolean",
+              "default": true,
+              "description": "Gmail authentication required to access AI service"
+            },
+            "realTimeMetrics": {
+              "type": "boolean",
+              "default": true,
+              "description": "Show real-time test coverage analysis and metrics"
+            }
+          },
+          "description": "Advanced test generation settings"
         }
       }
     }
@@ -231,9 +315,11 @@
     "typescript": "^5.9.2"
   },
   "dependencies": {
-    "@google/generative-ai": "^0.12.0",
+    "@google/generative-ai": "^0.1.3",
+    "@types/nodemailer": "^6.4.0",
     "dotenv": "^16.6.1",
-    "googleapis": "^128.0.0"
+    "googleapis": "^128.0.0",
+    "nodemailer": "^6.9.0"
   },
   "repository": {
     "type": "git",
@@ -248,7 +334,5 @@
   "bugs": {
     "url": "https://github.com/ItsMarinkie/smart-qa-ai-test-generator/issues"
   },
-
   "homepage": "https://github.com/ItsMarinkie/smart-qa-ai-test-generator#readme"
-  
 }
