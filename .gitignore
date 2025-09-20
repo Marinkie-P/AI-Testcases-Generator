@@ -1,0 +1,33 @@
+# Secrets and sensitive files
+.env
+.env.local
+.env.production
+secrets/
+config/secrets.json
+*.key
+*.pem
+*-key.json
+credentials.json
+
+# API Keys
+gemini-api-key.txt
+openai-key.txt
+api-keys.json
+
+# Node modules
+node_modules/
+npm-debug.log*
+
+# Build outputs
+out/
+dist/
+*.vsix
+
+# IDE files
+.vscode/settings.json
+.vscode/launch.json
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db

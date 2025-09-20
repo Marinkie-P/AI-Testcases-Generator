@@ -1,31 +1,210 @@
 {
-  "name": "ai-testcase-generator",
-  "displayName": "AI Testcase Generator",
-  "description": "Generate Gherkin test cases and automation snippets from user stories using AI.",
-  "icon": "images/test-ai.jpg", 
-  "publisher": "Marinkie",
-  "version": "0.0.2",
+  "name": "smart-qa-ai-test-generator",
+  "displayName": "Smart QA: AI Test Case Generator",
+  "description": "🧠 AI-powered test case generator for QA teams",
+  "icon": "images/test-ai.jpg",
+  "publisher": "Syntax-Duo",
+  "version": "2.0.2",
   "engines": {
-    "vscode": "^1.96.0"
+    "vscode": "^1.74.0"
   },
- "categories": ["Testing", "Other"],
+  "categories": [
+    "Testing",
+    "Machine Learning",
+    "Other",
+    "Extension Packs"
+  ],
   "activationEvents": [
-    "*"
+    "onView:aiTestGeneratorView",
+    "onCommand:aiTestcaseGenerator.generate",
+    "onLanguage:javascript",
+    "onLanguage:typescript",
+    "onLanguage:python",
+    "onLanguage:java"
   ],
   "main": "./out/extension.js",
   "contributes": {
     "commands": [
       {
-        "command": "aiTestcaseGenerator.setApiKey",
-        "title": "AI: Set API Key"
+        "command": "aiTestcaseGenerator.generate",
+        "title": "AI: Generate Advanced Test Cases"
       },
       {
-        "command": "aiTestcaseGenerator.generate",
-        "title": "AI: Generate Test Cases"
+        "command": "aiTestcaseGenerator.dashboard",
+        "title": "AI: Open Interactive Dashboard"
+      },
+      {
+        "command": "aiTestcaseGenerator.generateForFile",
+        "title": "AI: Generate Tests for Current File"
       }
-    ]
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "aiTestcaseGenerator.generateForFile",
+          "when": "resourceExtname =~ /\\.(js|ts|py|java|cs|go|rs)$/",
+          "group": "navigation"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "aiTestcaseGenerator.generate",
+          "when": "editorHasSelection",
+          "group": "navigation"
+        }
+      ]
+    },
+    "views": {
+      "aiTestGenerator": [
+        {
+          "id": "aiTestGeneratorView",
+          "name": "Test Generator",
+          "type": "webview"
+        }
+      ]
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "aiTestGenerator",
+          "title": "AI Test Generator",
+          "icon": "images/q-icon.svg"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "AI Testcase Generator",
+      "properties": {
+        "aiTestGen.platform": {
+          "type": "string",
+          "enum": [
+            "web",
+            "mobile",
+            "desktop",
+            "api",
+            "embedded",
+            "cloud",
+            "iot"
+          ],
+          "default": "web",
+          "description": "Target platform for test generation"
+        },
+        "aiTestGen.language": {
+          "type": "string",
+          "enum": [
+            "javascript",
+            "typescript",
+            "python",
+            "java",
+            "csharp"
+          ],
+          "default": "javascript",
+          "description": "Programming language for automation code"
+        },
+        "aiTestGen.testTypes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "integration",
+              "e2e",
+              "performance",
+              "security",
+              "accessibility",
+              "chaos"
+            ]
+          },
+          "default": [
+            "unit",
+            "integration",
+            "e2e"
+          ],
+          "description": "Types of tests to generate"
+        },
+        "aiTestGen.integrations": {
+          "type": "object",
+          "properties": {
+            "jest": {
+              "type": "boolean",
+              "default": true
+            },
+            "cypress": {
+              "type": "boolean",
+              "default": true
+            },
+            "playwright": {
+              "type": "boolean",
+              "default": true
+            },
+            "selenium": {
+              "type": "boolean",
+              "default": true
+            }
+          },
+          "description": "Enable integration with popular testing frameworks"
+        },
+        "aiTestGen.compatibility": {
+          "type": "object",
+          "properties": {
+            "vscode": {
+              "type": "boolean",
+              "default": true
+            },
+            "codium": {
+              "type": "boolean",
+              "default": true
+            },
+            "theia": {
+              "type": "boolean",
+              "default": true
+            },
+            "gitpod": {
+              "type": "boolean",
+              "default": true
+            }
+          },
+          "description": "IDE compatibility settings"
+        }
+      }
+    }
   },
-  "keywords": ["AI", "testing", "QA", "automation", "testcases"],
+  "keywords": [
+    "AI",
+    "testing",
+    "QA",
+    "automation",
+    "test cases",
+    "gherkin",
+    "BDD",
+    "TDD",
+    "quality assurance",
+    "test automation",
+    "AI testing",
+    "smart testing",
+    "test generation",
+    "cucumber",
+    "selenium",
+    "cypress",
+    "playwright",
+    "jest",
+    "security testing",
+    "edge cases",
+    "user stories",
+    "acceptance criteria",
+    "gemini",
+    "openai",
+    "machine learning",
+    "intelligent testing",
+    "mocha",
+    "jasmine",
+    "vscode",
+    "visual studio code",
+    "ide",
+    "codium",
+    "theia",
+    "gitpod",
+    "codespaces"
+  ],
   "scripts": {
     "vscode:prepublish": "npm run compile",
     "compile": "tsc -p ./",
@@ -36,8 +215,8 @@
   },
   "devDependencies": {
     "@types/mocha": "^10.0.10",
-    "@types/node": "22.x",
-    "@types/vscode": "^1.96.0",
+    "@types/node": "18.x",
+    "@types/vscode": "^1.74.0",
     "@typescript-eslint/eslint-plugin": "^8.42.0",
     "@typescript-eslint/parser": "^8.42.0",
     "@vscode/test-cli": "^0.0.11",
@@ -47,6 +226,24 @@
     "typescript": "^5.9.2"
   },
   "dependencies": {
-    "@google/generative-ai": "^0.12.0"
-  }
+    "@google/generative-ai": "^0.12.0",
+    "@types/nodemailer": "^7.0.1",
+    "dotenv": "^16.6.1",
+    "googleapis": "^128.0.0",
+    "nodemailer": "^7.0.6"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ItsMarinkie/smart-qa-ai-test-generator"
+  },
+  "author": {
+    "name": "Marinkie Pilusa",
+    "email": "marinkie.pilusa@gmail.com",
+    "url": "https://github.com/ItsMarinkie"
+  },
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/ItsMarinkie/smart-qa-ai-test-generator/issues"
+  },
+  "homepage": "https://github.com/ItsMarinkie/smart-qa-ai-test-generator#readme"
 }
