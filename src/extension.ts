@@ -805,7 +805,7 @@ class AITestGeneratorViewProvider implements vscode.WebviewViewProvider {
         await this._generateTestsAdvanced(message, webview);
         break;
       case 'setupAuth':
-        await this._handleOAuthSetup(webview);
+        await this._handleOAuthSetup(message, webview);
         break;
       case 'setupGmail':
         await this._handleGmailSetup(message, webview);
@@ -902,19 +902,40 @@ class AITestGeneratorViewProvider implements vscode.WebviewViewProvider {
     }
   }
 
-  private async _handleOAuthSetup(webview: vscode.Webview) {
+  private async _handleOAuthSetup(message: any, webview: vscode.Webview) {
+    const { email } = message;
+    
+    console.log('OAuth setup started for:', email);
+    
+    if (!email || !email.includes('@')) {
+      webview.postMessage({
+        type: 'authError',
+        message: 'Valid email address required'
+      });
+      return;
+    }
+    
+    // Store email first
+    await this._context.secrets.store('user-email', email);
+    
     const oauthService = new OAuthService(this._context);
-    const success = await oauthService.authenticate();
     
-    // Always refresh auth status after attempt
-    const isAuth = await oauthService.isAuthenticated();
-    const userEmail = await oauthService.getUserEmail();
-    
-    webview.postMessage({
-      type: 'authStatus',
-      authenticated: isAuth,
-      email: userEmail
-    });
+    try {
+      console.log('Calling authenticate...');
+      const success = await oauthService.authenticate();
+      console.log('Authenticate result:', success);
+      
+      if (!success) {
+        // Show auth code form after browser opens
+        webview.postMessage({ type: 'showAuthCodeForm' });
+      }
+    } catch (error: any) {
+      console.error('OAuth setup error:', error);
+      webview.postMessage({
+        type: 'authError',
+        message: error?.message || 'Authentication setup failed'
+      });
+    }
   }
 
   private async _checkEmailStatus(webview: vscode.Webview) {
@@ -1283,8 +1304,40 @@ class AITestGeneratorViewProvider implements vscode.WebviewViewProvider {
         }
         
         function setupAuth() {
-            vscode.postMessage({ type: 'setupAuth' });
-            showAuthCodeForm();
+            showEmailForm();
+        }
+        
+        function showEmailForm() {
+            const authContent = document.getElementById('authContent');
+            authContent.innerHTML = 
+                '<div style="background: var(--vscode-textCodeBlock-background); padding: 16px; border-radius: 6px; margin: 12px 0;">' +
+                    '<h4 style="color: var(--vscode-textLink-foreground); margin-bottom: 12px;">📧 Enter Your Email</h4>' +
+                    '<p style="font-size: 13px; margin-bottom: 12px; color: var(--vscode-descriptionForeground);">Enter your Gmail address to continue:</p>' +
+                    '<input type="email" id="userEmail" placeholder="your.email@gmail.com" style="width: 100%; padding: 8px; margin-bottom: 12px; border: 1px solid var(--vscode-input-border); background: var(--vscode-input-background); color: var(--vscode-input-foreground); border-radius: 4px;">' +
+                    '<div style="text-align: center;">' +
+                        '<button onclick="continueWithEmail()" style="padding: 8px 16px; margin-right: 8px; background: var(--vscode-button-background); color: var(--vscode-button-foreground); border: none; border-radius: 4px; cursor: pointer;">✅ Continue</button>' +
+                        '<button onclick="cancelAuth()" style="padding: 8px 16px; background: var(--vscode-button-secondaryBackground); color: var(--vscode-button-secondaryForeground); border: none; border-radius: 4px; cursor: pointer;">❌ Cancel</button>' +
+                    '</div>' +
+                '</div>';
+            
+            setTimeout(() => {
+                const input = document.getElementById('userEmail');
+                if (input) input.focus();
+            }, 100);
+        }
+        
+        function continueWithEmail() {
+            const email = document.getElementById('userEmail').value.trim();
+            if (!email || !email.includes('@')) {
+                showStatus('Please enter a valid email address', 'error');
+                return;
+            }
+            
+            showStatus('Setting up authentication...', 'loading');
+            vscode.postMessage({ 
+                type: 'setupAuth',
+                email: email
+            });
         }
         
         function showAuthCodeForm() {
@@ -1292,10 +1345,10 @@ class AITestGeneratorViewProvider implements vscode.WebviewViewProvider {
             authContent.innerHTML = 
                 '<div style="background: var(--vscode-textCodeBlock-background); padding: 16px; border-radius: 6px; margin: 12px 0;">' +
                     '<h4 style="color: var(--vscode-textLink-foreground); margin-bottom: 12px;">🔐 Enter Authorization Code</h4>' +
-                    '<p style="font-size: 13px; margin-bottom: 12px; color: var(--vscode-descriptionForeground);">Copy the code from the browser and paste it below:</p>' +
-                    '<input type="text" id="authCode" placeholder="4/1AVGzR1CEZKtTsaHHCt6CSX7Z1RoxCpTPsD8reYYnsDyhY171AqvkS57U-jM" style="width: 100%; padding: 8px; margin-bottom: 12px; border: 1px solid var(--vscode-input-border); background: var(--vscode-input-background); color: var(--vscode-input-foreground); border-radius: 4px; font-family: monospace; font-size: 12px;">' +
+                    '<p style="font-size: 13px; margin-bottom: 12px; color: var(--vscode-descriptionForeground);">1. Browser opened for Google login<br>2. Copy the authorization code<br>3. Paste it below:</p>' +
+                    '<input type="text" id="authCode" placeholder="Paste authorization code here..." style="width: 100%; padding: 8px; margin-bottom: 12px; border: 1px solid var(--vscode-input-border); background: var(--vscode-input-background); color: var(--vscode-input-foreground); border-radius: 4px; font-family: monospace; font-size: 12px;">' +
                     '<div style="text-align: center;">' +
-                        '<button onclick="submitAuthCode()" style="padding: 8px 16px; margin-right: 8px; background: var(--vscode-button-background); color: var(--vscode-button-foreground); border: none; border-radius: 4px; cursor: pointer;">✅ Submit Code</button>' +
+                        '<button onclick="submitAuthCode()" style="padding: 8px 16px; margin-right: 8px; background: var(--vscode-button-background); color: var(--vscode-button-foreground); border: none; border-radius: 4px; cursor: pointer;">✅ Complete Login</button>' +
                         '<button onclick="cancelAuth()" style="padding: 8px 16px; background: var(--vscode-button-secondaryBackground); color: var(--vscode-button-secondaryForeground); border: none; border-radius: 4px; cursor: pointer;">❌ Cancel</button>' +
                     '</div>' +
                 '</div>';
@@ -1433,6 +1486,8 @@ class AITestGeneratorViewProvider implements vscode.WebviewViewProvider {
                 closeEmailForm();
             } else if (message.type === 'authError') {
                 showStatus('❌ ' + message.message, 'error');
+            } else if (message.type === 'showAuthCodeForm') {
+                showAuthCodeForm();
             }
         });
         

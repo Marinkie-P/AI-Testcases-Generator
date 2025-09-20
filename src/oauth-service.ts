@@ -13,9 +13,9 @@ export class OAuthService {
     ];
 
     constructor(private context: vscode.ExtensionContext) {
-        // OAuth credentials should be configured by user
-        this.CLIENT_ID = process.env.GOOGLE_CLIENT_ID || '<your-client-id>';
-        this.CLIENT_SECRET = process.env.GOOGLE_CLIENT_SECRET || '<your-client-secret>';
+        // Replace with your actual Google OAuth credentials
+        this.CLIENT_ID = process.env.GOOGLE_CLIENT_ID || 'PASTE_YOUR_CLIENT_ID_HERE';
+        this.CLIENT_SECRET = process.env.GOOGLE_CLIENT_SECRET || 'PASTE_YOUR_CLIENT_SECRET_HERE';
         
         this.oauth2Client = new google.auth.OAuth2(
             this.CLIENT_ID,
@@ -26,6 +26,14 @@ export class OAuthService {
 
     async authenticate(): Promise<boolean> {
         try {
+            // Check if OAuth is properly configured
+            if (!this.CLIENT_ID || !this.CLIENT_SECRET || 
+                this.CLIENT_ID.includes('your-test-client-id') || 
+                this.CLIENT_SECRET.includes('your-test-client-secret')) {
+                vscode.window.showErrorMessage('OAuth not configured. Please set real GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET.');
+                return false;
+            }
+
             // Check if we already have tokens
             const tokens = await this.context.secrets.get('google-tokens');
             if (tokens) {
@@ -44,7 +52,7 @@ export class OAuthService {
 
         } catch (error: any) {
             console.error('OAuth Error:', error);
-            vscode.window.showErrorMessage(`Authentication failed: ${error.message || 'Unknown error'}`);
+            vscode.window.showErrorMessage(`Authentication failed: ${error?.message || 'Unknown error'}`);
             return false;
         }
     }
